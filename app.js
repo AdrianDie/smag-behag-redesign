@@ -30,19 +30,9 @@
     if(e.key === "Escape") closeDrawer();
   });
 
-  /* ---------------- Header solid-on-scroll (once clear of the photo hero) ---------------- */
+  /* ---------------- Header solid-on-scroll ---------------- */
   var header = document.getElementById("siteHeader");
-  var heroEl = document.querySelector(".hero");
-
-  function heroClearThreshold(){
-    if(!heroEl) return 12;
-    return heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight;
-  }
-
-  var scrolledThreshold = heroClearThreshold();
-  window.addEventListener("resize", function(){
-    scrolledThreshold = heroClearThreshold();
-  }, { passive: true });
+  var scrolledThreshold = 24;
 
   window.addEventListener("scroll", function(){
     header.classList.toggle("scrolled", window.scrollY >= scrolledThreshold);
