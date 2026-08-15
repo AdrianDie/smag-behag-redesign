@@ -55,7 +55,7 @@ h1,h2,h3{font-family:"Playfair Display SC", Georgia, serif; font-weight:400; let
   border-bottom:1px solid transparent;
 }
 .site-header.scrolled{
-  background:rgba(255,255,255,0.96);
+  background:#ffffff;
   height:72px;
   border-bottom:1px solid var(--line);
   backdrop-filter:none;
@@ -88,12 +88,14 @@ h1,h2,h3{font-family:"Playfair Display SC", Georgia, serif; font-weight:400; let
 .nav-desktop a:hover{opacity:.65;}
 
 .nav-cta{
-  background:var(--ink); color:var(--paper);
-  border:1px solid var(--ink); padding:.7rem 1.35rem; border-radius:var(--radius);
+  background:var(--paper); color:var(--ink);
+  border:1px solid var(--paper); padding:.7rem 1.35rem; border-radius:var(--radius);
   font-size:.9rem; font-weight:700; white-space:nowrap; letter-spacing:.01em;
-  transition:background .2s ease, color .2s ease, transform .2s ease;
+  transition:background .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
 }
-.nav-cta:hover{background:var(--ink-soft); transform:translateY(-1px);}
+.nav-cta:hover{background:var(--cream); transform:translateY(-1px);}
+.site-header.scrolled .nav-cta{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.site-header.scrolled .nav-cta:hover{background:var(--ink-soft);}
 
 .hamburger{
   display:none; background:none; border:none; cursor:pointer;

@@ -30,10 +30,22 @@
     if(e.key === "Escape") closeDrawer();
   });
 
-  /* ---------------- Header solid-on-scroll ---------------- */
+  /* ---------------- Header solid-on-scroll (once clear of the photo hero) ---------------- */
   var header = document.getElementById("siteHeader");
+  var heroEl = document.querySelector(".hero");
+
+  function heroClearThreshold(){
+    if(!heroEl) return 12;
+    return heroEl.offsetTop + heroEl.offsetHeight - header.offsetHeight;
+  }
+
+  var scrolledThreshold = heroClearThreshold();
+  window.addEventListener("resize", function(){
+    scrolledThreshold = heroClearThreshold();
+  }, { passive: true });
+
   window.addEventListener("scroll", function(){
-    header.classList.toggle("scrolled", window.scrollY > 12);
+    header.classList.toggle("scrolled", window.scrollY >= scrolledThreshold);
   }, { passive: true });
 
   /* ---------------- Scroll reveals ---------------- */
